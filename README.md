@@ -95,10 +95,83 @@ proveedores y sus relaciones muchos a muchos.
 
 ## Instalación y ejecución
 
-### 1Clonar el repositorio
+### 1. En terminal  dentro de carpeta (backend)
 
 ```bash
-git clone https://github.com/jotaefepece/Master-Web-VIU.git
-cd Master-Web-VIU/c05-webFronted/gametix-frontend
+cd Gametix-API-master # Ubicación
+composer install  # Instalar dependencias de PHP
+cp .env.example .env  # Crear archivo de configuración
+php artisan key:generate # Generar clave de Laravel
+
+```
+### 2. Configurar la base de datos
+
+```bash
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gametix
+DB_USERNAME=gametix
+DB_PASSWORD=1234
+
+```
+### 3. Crear la base de datos en MySQL
+
+```bash
+sudo mysql -u root -p
+
+CREATE DATABASE gametix;
+CREATE USER 'gametix'@'localhost' IDENTIFIED BY '1234';
+GRANT ALL PRIVILEGES ON gametix.* TO 'gametix'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+```
+### 4. Crear usuarios iniciales para los seeders
+
+```bash
+xed database/seeders/DatabaseSeeder.php
+
+```
+Agregar antes de $this->call([...]):
+
+```bash
+User::create([
+    'name' => 'Admin',
+    'email' => 'admin@gametix.com',
+    'password' => bcrypt('12345678')
+]);
+
+User::create([
+    'name' => 'User',
+    'email' => 'user@gametix.com',
+    'password' => bcrypt('12345678')
+]);
+
+```
+### 5. Ejecutar migraciones y seeders
+
+```bash
+php artisan migrate:fresh --seed
+
+```
+### 6. Levantar el servidor backend
+
+```bash
+php artisan serve
+
+```
+### 7. Abrir otra terminal y entrar al frontend
+
+```bash
+cd ../VIU-Gametix-Frontend
+npm install #Instalar dependencias de Node
+ng serve #Ejecutar el servidor de desarrollo
+
+```
+### 8. Abrir el enlace en:
+
+```bash
+http://localhost:4200
 
 ```
