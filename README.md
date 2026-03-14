@@ -23,7 +23,7 @@ categorías, proveedores, carrito de compras y lista de deseos.
 
 ## Backend (API REST)
 
-El backend está desarrollado por gran socio colaborador y miembro del equipo y se encuentra en el siguiente repositorio:
+El backend asociado se encuentra en el siguiente repositorio:
 
 **https://github.com/hferrer08/Gametix-API**
 
@@ -32,7 +32,7 @@ proveedores y sus relaciones muchos a muchos.
 
 ---
 
-## Funcionalidades implementadas (v1)
+## Funcionalidades implementadas
 
 ### Catálogo de productos
 - Listado completo de productos desde la API
@@ -56,17 +56,13 @@ proveedores y sus relaciones muchos a muchos.
 - Persistencia en LocalStorage
 - Visualización del carrito
 
-### Autenticación simulada
-- Login simulado (sin backend real)
+### Autenticación 
+- Login asociado al backend
 - Estado de sesión persistente en LocalStorage
 - Protección de acciones (carrito y wishlist requieren login)
 - Navbar reactivo según estado de sesión
 
----
-
-## Funcionalidades pendientes / en desarrollo
-
-### Autenticación real - pendiente
+### Autenticación real 
 - Integración con backend Laravel (JWT o Sanctum)
 - Registro real de usuarios
 - Roles y permisos (usuario / admin)
@@ -78,18 +74,10 @@ proveedores y sus relaciones muchos a muchos.
 ### Wishlist persistente en backend
 - Guardar lista de deseos por usuario autenticado
 
-### Checkout y pagos - pendiente
-- Flujo de compra
-- Integración con pasarela de pago (simulada o real)
-
-### Panel de administración - pendiente
+### Panel de administración 
 - Gestión de productos
 - Gestión de categorías
 - Gestión de proveedores
-
-### Testing
-- Unit tests (Jasmine/Karma)
-- E2E tests (Cypress o Playwright)
 
 ---
 
